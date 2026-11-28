@@ -2,5 +2,7 @@
   "name": "Waya Bean",
   "description": "Pure Wayanadan spices, coffee, tea and forest honey sourced directly from the hills of Wayanad, Kerala.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

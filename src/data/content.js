@@ -44,7 +44,20 @@ export const HERO_CONTENT = {
   primaryCta: 'Explore Products',
   secondaryCta: 'Order on WhatsApp',
   media: {
-    src: '/src/assets/images/hero_wayanad_hills_1795762936027.jpg',
+    // Desktop & Tablet (>= 768px): tries wayabean_desktop_video.mp4 first, falling back to available videos
+    desktopVideos: [
+      '/src/assets/video/wayabean_desktop_video.mp4',
+      '/src/assets/video/wayabean_desktop_video_compressed.mp4',
+      '/src/assets/video/wayabean_mobile_video.mp4',
+      '/src/assets/video/wayabean_mobile_video_compressed.mp4',
+    ],
+    // Mobile (< 768px): tries wayabean_mobile_video.mp4 first, falling back to compressed / desktop video
+    mobileVideos: [
+      '/src/assets/video/wayabean_mobile_video.mp4',
+      '/src/assets/video/wayabean_mobile_video_compressed.mp4',
+      '/src/assets/video/wayabean_desktop_video.mp4',
+    ],
+    poster: '/src/assets/images/hero_wayanad_hills_1795762936027.jpg',
     alt: 'Misty green spice and tea plantations across the hills of Wayanad in Kerala at dawn',
   },
 };
