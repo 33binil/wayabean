@@ -151,8 +151,8 @@ export default function Hero() {
         className="absolute inset-0 bg-gradient-to-b from-[#0E1E14]/65 via-[#0E1E14]/45 to-[#0E1E14]/80 pointer-events-none"
       />
 
-      {/* Editorial Copy — Revealed gracefully after the Hero video completes */}
-      <div className="relative z-10 w-full px-4 pt-28 pb-28">
+      {/* Editorial Copy — text pinned to the top, CTAs pinned to the bottom */}
+      <div className="relative z-10 flex h-full w-full flex-col px-4 pt-28 pb-32 md:pb-36">
         <AnimatePresence>
           {isCompleted && (
             <motion.div
@@ -168,49 +168,51 @@ export default function Hero() {
                   },
                 },
               }}
-              className="max-w-4xl"
+              className="flex w-full flex-1 flex-col"
             >
-              <motion.p
-                variants={{
-                  hidden: { opacity: 0, y: 18 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.75, ease: TEXT_EASE },
-                  },
-                }}
-                className="text-xs md:text-sm font-medium uppercase tracking-[0.26em] text-[#E6D5B8] mb-6"
-              >
-                {HERO_CONTENT.label}
-              </motion.p>
+              <div className="max-w-4xl">
+                <motion.p
+                  variants={{
+                    hidden: { opacity: 0, y: 18 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.75, ease: TEXT_EASE },
+                    },
+                  }}
+                  className="text-xs md:text-sm font-medium uppercase tracking-[0.26em] text-[#E6D5B8] mb-6"
+                >
+                  {HERO_CONTENT.label}
+                </motion.p>
 
-              <motion.h1
-                variants={{
-                  hidden: { opacity: 0, y: 26 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.9, ease: TEXT_EASE },
-                  },
-                }}
-                className="font-serif font-normal text-5xl sm:text-7xl md:text-[5.5rem] leading-[1.04] tracking-[-0.01em] text-[#FAF8F3]"
-              >
-                {HERO_CONTENT.headline}
-              </motion.h1>
+                <motion.h1
+                  variants={{
+                    hidden: { opacity: 0, y: 26 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.9, ease: TEXT_EASE },
+                    },
+                  }}
+                  className="font-serif font-normal text-5xl sm:text-7xl md:text-[5.5rem] leading-[1.04] tracking-[-0.01em] text-[#FAF8F3]"
+                >
+                  {HERO_CONTENT.headline}
+                </motion.h1>
 
-              <motion.p
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.85, ease: TEXT_EASE },
-                  },
-                }}
-                className="mt-6 text-lg sm:text-xl md:text-2xl font-normal leading-relaxed text-[#FAF8F3]/95 max-w-2xl tracking-[0.01em]"
-              >
-                {HERO_CONTENT.subline}
-              </motion.p>
+                <motion.p
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.85, ease: TEXT_EASE },
+                    },
+                  }}
+                  className="mt-6 text-lg sm:text-xl md:text-2xl font-normal leading-relaxed text-[#FAF8F3]/95 max-w-2xl tracking-[0.01em]"
+                >
+                  {HERO_CONTENT.subline}
+                </motion.p>
+              </div>
 
               <motion.div
                 variants={{
@@ -221,7 +223,7 @@ export default function Hero() {
                     transition: { duration: 0.8, ease: TEXT_EASE },
                   },
                 }}
-                className="mt-10 flex flex-wrap items-center gap-4"
+                className="mt-auto flex flex-wrap items-center justify-end gap-4 pt-10"
               >
                 <a
                   href="#products"
