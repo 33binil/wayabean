@@ -9,7 +9,7 @@ import logo from '../assets/images/cropped_circle_logo.png';
  * Transparent over the full-screen Hero, transitioning to off-white with a
  * thin bottom border once scrolled.
  */
-export default function Navbar() {
+export default function Navbar({ isLoading = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -49,6 +49,8 @@ export default function Navbar() {
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
+          isLoading ? 'pointer-events-none' : ''
+        } ${
           scrolled
             ? 'bg-[#FAF8F3]/95 backdrop-blur-sm border-b border-[#1F3D2B]/12 text-[#1F3D2B]'
             : 'bg-transparent border-b border-transparent text-[#FAF8F3]'
@@ -60,17 +62,34 @@ export default function Navbar() {
             href="#top"
             className="shrink-0 transition-opacity hover:opacity-80"
           >
-            <img
-              src={logo}
-              alt={`${SITE_INFO.name} logo`}
-              className="h-10 md:h-12 w-auto object-contain"
-            />
+            {!isLoading ? (
+              <motion.div
+                layoutId="wayabean-logo"
+                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                className="h-10 w-10 md:h-12 md:w-12 aspect-square shrink-0"
+              >
+                <img
+                  src={logo}
+                  alt={`${SITE_INFO.name} logo`}
+                  className="h-full w-full object-contain"
+                />
+              </motion.div>
+            ) : (
+              <div
+                className="h-10 w-10 md:h-12 md:w-12 aspect-square shrink-0 opacity-0"
+                aria-hidden="true"
+              />
+            )}
           </a>
 
           {/* Zone 2: Primary Navigation Links (Desktop) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-8 text-[15px] md:text-base font-normal tracking-[0.03em]"
+            className={`hidden md:flex items-center gap-8 text-[15px] md:text-base font-normal tracking-[0.03em] transition-all duration-500 ${
+              isLoading
+                ? 'opacity-0 -translate-y-1 pointer-events-none'
+                : 'opacity-100 translate-y-0 delay-300'
+            }`}
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -84,7 +103,13 @@ export default function Navbar() {
           </nav>
 
           {/* Zone 3: Outlined WhatsApp CTA (Desktop) + Mobile Menu Trigger */}
-          <div className="flex items-center shrink-0">
+          <div
+            className={`flex items-center shrink-0 transition-all duration-500 ${
+              isLoading
+                ? 'opacity-0 -translate-y-1 pointer-events-none'
+                : 'opacity-100 translate-y-0 delay-300'
+            }`}
+          >
             <a
               href={whatsappHref}
               target="_blank"

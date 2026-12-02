@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { PRODUCT_CATEGORIES, PRODUCTS_HEADER } from '../data/content';
 import FadeIn from './FadeIn';
 import SafeImage from './SafeImage';
-import ProductDrawer from './ProductDrawer';
+
+const ProductDrawer = lazy(() => import('./ProductDrawer'));
 
 /**
  * Products section — minimalist 2x2 editorial grid of category cards.
@@ -12,6 +13,12 @@ import ProductDrawer from './ProductDrawer';
  */
 export default function Products() {
   const [activeCategory, setActiveCategory] = useState(null);
+  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
+
+  const handleOpenCategory = (category) => {
+    setHasOpenedDrawer(true);
+    setActiveCategory(category);
+  };
 
   return (
     <section
@@ -45,7 +52,7 @@ export default function Products() {
             <FadeIn key={category.id} delay={index * 0.08}>
               <button
                 type="button"
-                onClick={() => setActiveCategory(category)}
+                onClick={() => handleOpenCategory(category)}
                 className="group w-full text-left block cursor-pointer focus-visible:outline-offset-4"
               >
                 {/* 4:3 Image Frame with Subtle Hover Zoom */}
@@ -85,11 +92,15 @@ export default function Products() {
         </div>
       </div>
 
-      {/* Category Product Slide-Over */}
-      <ProductDrawer
-        category={activeCategory}
-        onClose={() => setActiveCategory(null)}
-      />
+      {/* Category Product Slide-Over (loaded on first category click) */}
+      {hasOpenedDrawer && (
+        <Suspense fallback={null}>
+          <ProductDrawer
+            category={activeCategory}
+            onClose={() => setActiveCategory(null)}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

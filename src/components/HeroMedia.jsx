@@ -145,6 +145,7 @@ export default function HeroMedia({ shouldPlay, hasCompleted, onVideoEnd, onVide
           src={HERO_CONTENT.media.poster}
           alt={HERO_CONTENT.media.alt}
           loading="eager"
+          fetchPriority="high"
           fallbackLabel="Wayanad, Kerala"
           className="h-full w-full object-cover object-center scale-[1.02]"
         />

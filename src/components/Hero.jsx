@@ -17,7 +17,7 @@ const TEXT_EASE = [0.22, 1, 0.36, 1];
  *    gently and the Hero typography + CTAs animate in smoothly. Full page
  *    scrolling unlocks immediately.
  */
-export default function Hero() {
+export default function Hero({ isReady = true }) {
   const [stage, setStage] = useState('idle'); // 'idle' | 'playing' | 'completed'
   const stageRef = useRef(stage);
   const touchStartYRef = useRef(null);
@@ -39,7 +39,7 @@ export default function Hero() {
   // Intercept the initial downward scroll attempt at the top of the page
   // so the Hero video plays cleanly before the user scrolls away.
   useEffect(() => {
-    if (stage === 'completed') return undefined;
+    if (!isReady || stage === 'completed') return undefined;
 
     const isAtHeroTop = () => window.scrollY <= 32;
 
@@ -121,7 +121,7 @@ export default function Hero() {
       window.removeEventListener('hashchange', handleHashChange);
       document.removeEventListener('click', handleAnchorClick);
     };
-  }, [stage, startPlayback, completeHero]);
+  }, [isReady, stage, startPlayback, completeHero]);
 
   const whatsappHref = getWhatsAppUrl(SITE_INFO.defaultWhatsAppMessage);
   const isCompleted = stage === 'completed';
@@ -248,7 +248,7 @@ export default function Hero() {
 
       {/* Visually Prominent Animated Scroll Indicator */}
       <AnimatePresence mode="wait">
-        {isIdle && (
+        {isReady && isIdle && (
           <motion.button
             key="scroll-to-play"
             type="button"
@@ -257,7 +257,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.6, ease: TEXT_EASE }}
+            transition={{ duration: 0.6, delay: 0.3, ease: TEXT_EASE }}
             className="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3 text-[#FAF8F3] cursor-pointer"
           >
             {/* Animated Mouse / Scroll Capsule */}
