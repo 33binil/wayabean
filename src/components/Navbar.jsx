@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, SITE_INFO, getWhatsAppUrl } from '../data/content';
+import logo from '../assets/images/cropped_circle_logo.png';
 
 /**
  * Sticky editorial top navigation bar.
@@ -57,9 +58,13 @@ export default function Navbar() {
           {/* Zone 1: Brand Wordmark */}
           <a
             href="#top"
-            className="font-serif text-3xl md:text-[2.1rem] font-medium tracking-[0.02em] whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
+            className="shrink-0 transition-opacity hover:opacity-80"
           >
-            {SITE_INFO.name}
+            <img
+              src={logo}
+              alt={`${SITE_INFO.name} logo`}
+              className="h-10 md:h-12 w-auto object-contain"
+            />
           </a>
 
           {/* Zone 2: Primary Navigation Links (Desktop) */}

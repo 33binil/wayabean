@@ -258,7 +258,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.6, ease: TEXT_EASE }}
-            className="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3 px-6 py-3.5 bg-[#0E1E14]/45 backdrop-blur-sm border border-[#FAF8F3]/25 text-[#FAF8F3] hover:bg-[#0E1E14]/65 hover:border-[#E6D5B8]/60 transition-colors cursor-pointer"
+            className="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3 text-[#FAF8F3] cursor-pointer"
           >
             {/* Animated Mouse / Scroll Capsule */}
             <span
